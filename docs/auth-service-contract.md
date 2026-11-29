@@ -149,3 +149,33 @@ Added `tests/provisioner-assertion.test.mjs` to the existing root Node test suit
 **Verification:** GitHub Actions run for the first test revision exposed one incorrect test expectation: changing only the idempotency key must change `ikh`, not `rqh`. The assertion was corrected and committed as `f1515ec2ea86e01a489e36e957373ac0dfbc63b3`. The workflow status for that corrected commit is pending at the time of this documentation update; do not treat the earlier failed run as a pass. The preceding run on the signer module without the root interoperability test passed, but it did not validate the full signer test file.
 
 **Security/deployment boundary:** this is a code-level signer only. No PKCS#8 key has been generated or provisioned; no Worker secret has been created or bound; the signer is not wired into `provisioner/src/index.mjs`; no GROUP route calls the verifier; and no Cloudflare resource, Access policy, Service Token, D1 migration, deployment, or dispatch state changed. I0.20's secure credential provisioning gate remains in force. Enrollment and heartbeat remain disabled.
+
+
+## Superseding private-ingress contract — 2026-11-28
+
+This section supersedes the earlier deployment-state statements above wherever they differ. The latest Primary-account GET-only inventory records:
+
+- GROUP `workers.dev` disabled and Preview URLs disabled.
+- No GROUP Worker Domains or Cloudflare Zones returned in the inspected account.
+- AMPHETAMIN is the only observed Service Binding consumer targeting `symbiotyc-group-control-plane`.
+- The one Access application returned by the inventory is attached to AMPHETAMIN; no GROUP Access application was returned.
+- No live external HTTP edge request was performed in this verification. Do not claim packet-level isolation or an Access denial response.
+
+The checked-in GROUP `wrangler.jsonc` sets `workers_dev=false` and `preview_urls=false`, with no `routes` or `custom_domains`. `tests/security-boundary.test.mjs` guards these repository invariants.
+
+### Principal trust boundary
+
+AMPHETAMIN calls GROUP through the private `env.GROUP.fetch(request)` Service Binding. The `x-symbiotyc-caller` marker is caller-controlled, and `x-symbiotyc-principal` is an unsigned Base64URL envelope. Neither is cryptographic authentication. GROUP may trust the asserted principal only while the Service Binding is the exclusive ingress and AMPHETAMIN is the sole authorized consumer. These headers MUST NOT authenticate public HTTP requests.
+
+AMPHETAMIN remains responsible for authenticating the external caller and deriving tenant, project, actor, and scopes from trusted server-side context. GROUP validates assertion shape and endpoint scopes but does not treat those checks as proof of public caller identity.
+
+### Required invariants and verification
+
+1. Keep GROUP `workers_dev=false`, `preview_urls=false`, and `routes` / `custom_domains` absent or empty.
+2. Keep AMPHETAMIN as the only Service Binding consumer of GROUP; re-read all consumers after any configuration change.
+3. Fail closed on missing/wrong caller marker, malformed or oversized principal assertion, missing scope, and invalid tenant/project context.
+4. Treat any public ingress or additional Service Binding consumer as a security-boundary change requiring a separate authentication design and review.
+5. Distinguish control-plane configuration evidence from live network reachability; do not infer an edge deny result from Wrangler configuration or API inventory.
+6. Do not create credentials, Access policies, routes, D1 migrations, or deployments as part of this repository-only contract change.
+
+**Current gate:** private-ingress configuration and Service Binding consumer inventory are verified by read-only control-plane evidence; live runtime invocation and external edge response remain NOT_VERIFIED. Staging remains NO-GO.
