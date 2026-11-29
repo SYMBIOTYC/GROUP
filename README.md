@@ -170,3 +170,10 @@ The AMPHETAMIN C11 policy, durable tenant/project activation state, and WebAssem
 - Activation state update and event application require paired D1 batch results; a migration trigger aborts event application unless the preceding state CAS changed exactly one row.
 - The principal assertion is an unsigned internal assertion trusted only over the private AMPHETAMIN Service Binding. A read-only Cloudflare control-plane audit on 2026-11-28 confirmed GROUP workers.dev and Preview URLs disabled, no Worker Domains or zone routes for GROUP, and AMPHETAMIN as the only script with a Service Binding to GROUP. The Access application remains default-deny with no policies. This verifies the service-binding-only ingress topology at the control-plane level; an external HTTP response was not independently observed. Keep the candidate Draft pending final review.
 - Evaluation is policy-decision only. Dispatch, provisioning, and production rollout remain disabled.
+
+
+## AMPHETAMIN mainline integration — production HOLD (2026-11-29)
+
+Current `main`: `a04de60c94b8f84bc8092697d9838ce3168cd9f3`. AMPHETAMIN C/WASM policy runtime and migration 0007 are integrated by merged PR #30. Follow-up PRs #15 and #16 add tenant-isolation and private-ingress configuration regression coverage; PR #28 adds GROUP-owned scheduled activation ticks, stable per-minute event IDs, keyset pagination, and a one-minute Cron declaration.
+
+**Production is not activated:** live GROUP Cron schedules currently return an empty list. Production D1 contains only migrations 0001–0003; migrations 0004–0007 and the AMPHETAMIN activation tables are absent. The last visible deployment predates the merged scheduler implementation. Do not infer production readiness from repository config or local D1 acceptance. Full status and gates are documented in the SYMBIOTYC-CLOUD-WIKI section 10.19. No production migration, deployment, Cron update, dispatch, provisioning, or scaling was performed.
