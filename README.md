@@ -189,3 +189,8 @@ Production remains **HOLD**. The D1 Time Travel bookmark is readable, but no res
 ## Migration numbering and live D1 correction — 2026-11-29
 
 Migration 0004 is Worker Registry, 0005 heartbeat fencing, 0006 Provisioner requests, and 0007 AMPHETAMIN activation state/events. A fresh read-only production D1 inventory confirms only migrations 0001–0003 are applied; no `worker_*` or `amphetamin_*` tables/triggers are present. Exact-main CI run `46279957822` passes the disposable **local** D1 migration acceptance script (seven migrations, twelve triggers, two AMPHETAMIN tables, zero FK violations). It does not constitute a remote disposable D1 rehearsal or a production migration. Backup/restore is not verified; production remains HOLD. See SYMBIOTYC-CLOUD-WIKI section 10.21.
+
+
+## AMPHETAMIN disposable remote D1 acceptance — 2026-11-29
+
+Migrations 0001–0007 applied successfully to a disposable EU D1 database. Focused AMPHETAMIN event tests passed: first apply, replay rejection, and immutable event identity. The temporary database was deleted after verification. This is not a production backup/restore rehearsal. Production D1 and Cron remain unchanged; rollout remains HOLD.
