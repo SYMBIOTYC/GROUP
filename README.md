@@ -194,3 +194,8 @@ Migration 0004 is Worker Registry, 0005 heartbeat fencing, 0006 Provisioner requ
 ## AMPHETAMIN disposable remote D1 acceptance — 2026-11-29
 
 Migrations 0001–0007 applied successfully to a disposable EU D1 database. Focused AMPHETAMIN event tests passed: first apply, replay rejection, and immutable event identity. The temporary database was deleted after verification. This is not a production backup/restore rehearsal. Production D1 and Cron remain unchanged; rollout remains HOLD.
+
+
+## AMPHETAMIN exact-main CI refresh — 2026-11-29
+
+The follow-up CI runs on GROUP HEAD `4a568f8a49a2fab49da5a9d8068d503a506cb3cf` are now complete: Runtime `46279957822` and WASM ABI `46279957851` both report `completed / success`; schema contracts `46279957852` also passed. Runtime job steps explicitly passed C/WASM compilation, runtime/controller/Worker route tests, migration/resolver tests, and disposable local D1 migration/security-trigger acceptance. WASM ABI passed round-trip, native parity, Worker marshalling/integration, Wrangler bundle, and artifact upload. This closes the exact-HEAD CI refresh. It does not close the independent backup/restore gate or authorize production changes; production Cron and D1 remain HOLD as recorded in the Cloud Wiki.
