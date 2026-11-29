@@ -474,6 +474,6 @@ test("activation event API rejects tick events from service callers; ticks are G
     body: JSON.stringify({ event_id: "tick-00000001", event_type: "tick" })
   }), {});
   const result = await json(response);
-  assert.equal(result.status, 422);
-  assert.equal(result.body.error.code, "INVALID_ACTIVATION_EVENT");
+  assert.equal(result.status, 403);
+  assert.equal(result.body.error.code, "INTERNAL_TICK_ONLY");
 });
