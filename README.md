@@ -177,3 +177,10 @@ The AMPHETAMIN C11 policy, durable tenant/project activation state, and WebAssem
 Current `main`: `a04de60c94b8f84bc8092697d9838ce3168cd9f3`. AMPHETAMIN C/WASM policy runtime and migration 0007 are integrated by merged PR #30. Follow-up PRs #15 and #16 add tenant-isolation and private-ingress configuration regression coverage; PR #28 adds GROUP-owned scheduled activation ticks, stable per-minute event IDs, keyset pagination, and a one-minute Cron declaration.
 
 **Production is not activated:** live GROUP Cron schedules currently return an empty list. Production D1 contains only migrations 0001–0003; migrations 0004–0007 and the AMPHETAMIN activation tables are absent. The last visible deployment predates the merged scheduler implementation. Do not infer production readiness from repository config or local D1 acceptance. Full status and gates are documented in the SYMBIOTYC-CLOUD-WIKI section 10.19. No production migration, deployment, Cron update, dispatch, provisioning, or scaling was performed.
+
+
+## AMPHETAMIN exact-main CI and recovery gate — 2026-11-29
+
+Current `main` HEAD: `02c4aa0d8616283ef8a48c1042387215ce402d12`. All required exact-HEAD workflows passed: runtime `46279626362`, schema contracts `46279626399`, and WASM ABI `46279626404`. Runtime CI includes `tests/amphetamin-tick-scheduler.test.mjs` through `node --test tests/*.test.mjs`; its four cases exercise 205-row pagination, replay identity, inactive-row exclusion, and invalid timestamps.
+
+Production remains **HOLD**. The D1 Time Travel bookmark is readable, but no restore rehearsal or independent backup destination is verified. Cloudflare R2 is not enabled for the connected account, so no R2 bucket inventory is available. Production Cron remains absent and migrations 0004–0007 remain unapplied as recorded in the Cloud Wiki section 10.19. No production mutation was performed.
