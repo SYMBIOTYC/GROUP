@@ -184,3 +184,8 @@ Current `main`: `a04de60c94b8f84bc8092697d9838ce3168cd9f3`. AMPHETAMIN C/WASM po
 Current `main` HEAD: `02c4aa0d8616283ef8a48c1042387215ce402d12`. All required exact-HEAD workflows passed: runtime `46279626362`, schema contracts `46279626399`, and WASM ABI `46279626404`. Runtime CI includes `tests/amphetamin-tick-scheduler.test.mjs` through `node --test tests/*.test.mjs`; its four cases exercise 205-row pagination, replay identity, inactive-row exclusion, and invalid timestamps.
 
 Production remains **HOLD**. The D1 Time Travel bookmark is readable, but no restore rehearsal or independent backup destination is verified. Cloudflare R2 is not enabled for the connected account, so no R2 bucket inventory is available. Production Cron remains absent and migrations 0004–0007 remain unapplied as recorded in the Cloud Wiki section 10.19. No production mutation was performed.
+
+
+## Migration numbering and live D1 correction — 2026-11-29
+
+Migration 0004 is Worker Registry, 0005 heartbeat fencing, 0006 Provisioner requests, and 0007 AMPHETAMIN activation state/events. A fresh read-only production D1 inventory confirms only migrations 0001–0003 are applied; no `worker_*` or `amphetamin_*` tables/triggers are present. Exact-main CI run `46279957822` passes the disposable **local** D1 migration acceptance script (seven migrations, twelve triggers, two AMPHETAMIN tables, zero FK violations). It does not constitute a remote disposable D1 rehearsal or a production migration. Backup/restore is not verified; production remains HOLD. See SYMBIOTYC-CLOUD-WIKI section 10.21.
