@@ -466,3 +466,14 @@ test("Tenant A activation evaluation hydrates only Tenant A project state", asyn
   assert.equal(result.body.activation_state.version, 0);
   assert.notEqual(result.body.activation_state.version, tenantBState.version);
 });
+
+test("activation event API rejects tick events from service callers; ticks are GROUP-internal", async () => {
+  const response = await worker.fetch(new Request("https://group.test/v1/activation/events", {
+    method: "POST",
+    headers: { ...trustedHeaders(activationServicePrincipal), "content-type": "application/json" },
+    body: JSON.stringify({ event_id: "tick-00000001", event_type: "tick" })
+  }), {});
+  const result = await json(response);
+  assert.equal(result.status, 403);
+  assert.equal(result.body.error.code, "INTERNAL_TICK_ONLY");
+});
