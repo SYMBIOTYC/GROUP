@@ -36,15 +36,15 @@ GROUP — Compute Control Plane
 
 ## Canonical documentation
 
-The normative architecture, execution lifecycle, API semantics, security model, operations, and acceptance criteria are maintained in the [SYMBIOTYC Cloud Wiki](https://github.com/SYMBIOTYC/SYMBIOTYC-CLOUD-WIKI/tree/main/Architecture/Compute-Infrastructure).
+The normative architecture, execution lifecycle, API semantics, security model, operations, and acceptance criteria are maintained in the [SYMBIOTYC Cloud Wiki] (private Cloud Wiki; access-controlled).
 
-- [Compute Infrastructure index](https://github.com/SYMBIOTYC/SYMBIOTYC-CLOUD-WIKI/blob/main/Architecture/Compute-Infrastructure/README.md)
-- [AMPHETAMIN MCP contract](https://github.com/SYMBIOTYC/SYMBIOTYC-CLOUD-WIKI/blob/main/Architecture/Compute-Infrastructure/AMPHETAMIN-MCP.md)
-- [Compute Control Plane](https://github.com/SYMBIOTYC/SYMBIOTYC-CLOUD-WIKI/blob/main/Architecture/Compute-Infrastructure/Compute-Control-Plane.md)
-- [Worker Registry](https://github.com/SYMBIOTYC/SYMBIOTYC-CLOUD-WIKI/blob/main/Architecture/Compute-Infrastructure/Worker-Registry.md)
-- [AMPHETAMIN quality-weighted randomized Worker scaling](https://github.com/SYMBIOTYC/SYMBIOTYC-CLOUD-WIKI/blob/main/Architecture/Compute-Infrastructure/AMPHETAMIN-Quality-Weighted-Random-Worker-Scaling.md)
-- [Execution Lifecycle](https://github.com/SYMBIOTYC/SYMBIOTYC-CLOUD-WIKI/blob/main/Architecture/Compute-Infrastructure/Execution-Lifecycle.md)
-- [Live deployment verification (2026-11-28)](https://github.com/SYMBIOTYC/SYMBIOTYC-CLOUD-WIKI/blob/main/Architecture/Compute-Infrastructure/Live-Deployment-Verification-2026-11-28.md)
+- [Compute Infrastructure index] (private Cloud Wiki; access-controlled)
+- [AMPHETAMIN MCP contract] (private Cloud Wiki; access-controlled)
+- [Compute Control Plane] (private Cloud Wiki; access-controlled)
+- [Worker Registry] (private Cloud Wiki; access-controlled)
+- [AMPHETAMIN quality-weighted randomized Worker scaling] (private Cloud Wiki; access-controlled)
+- [Execution Lifecycle] (private Cloud Wiki; access-controlled)
+- [Live deployment verification (2026-11-28)] (private Cloud Wiki; access-controlled)
 
 ## Security invariants
 
@@ -78,7 +78,7 @@ The normative architecture, execution lifecycle, API semantics, security model, 
 
 The repository includes the initial protocol schemas, Job API source core, D1 migration, private Service Binding contract, and passing Node/Python CI. The dedicated EU D1 database `symbiotyc-group-compute-state` has been provisioned and the initial migration applied and verified. The GROUP Worker `symbiotyc-group-control-plane` is deployed with the dedicated D1 binding; its `workers.dev` subdomain is enabled with Preview URLs disabled and a dedicated Cloudflare Access self-hosted application attached; the Access app currently has no policies (default-deny). The AMPHETAMIN Worker has a live `GROUP` Service Binding to this service. The Access-protected MCP edge exposes only the read-only `group.health` probe. An authenticated external MCP round-trip has not yet been verified. Scheduler, dispatcher, Worker agent, provider adapter, result/artifact pipeline, and production dispatch remain disabled until the end-to-end acceptance gates pass.
 
-The dated [live deployment verification](https://github.com/SYMBIOTYC/SYMBIOTYC-CLOUD-WIKI/blob/main/Architecture/Compute-Infrastructure/Live-Deployment-Verification-2026-11-28.md) records the account-side evidence and remaining gaps. A Worker script existing in the account is not proof that the complete compute lifecycle is operational.
+The dated [live deployment verification] (private Cloud Wiki; access-controlled) records the account-side evidence and remaining gaps. A Worker script existing in the account is not proof that the complete compute lifecycle is operational.
 
 
 ## One-time compute approval service
@@ -176,7 +176,7 @@ The AMPHETAMIN C11 policy, durable tenant/project activation state, and WebAssem
 
 Current `main`: `a04de60c94b8f84bc8092697d9838ce3168cd9f3`. AMPHETAMIN C/WASM policy runtime and migration 0007 are integrated by merged PR #30. Follow-up PRs #15 and #16 add tenant-isolation and private-ingress configuration regression coverage; PR #28 adds GROUP-owned scheduled activation ticks, stable per-minute event IDs, keyset pagination, and a one-minute Cron declaration.
 
-**Production is not activated:** live GROUP Cron schedules currently return an empty list. Production D1 contains only migrations 0001–0003; migrations 0004–0007 and the AMPHETAMIN activation tables are absent. The last visible deployment predates the merged scheduler implementation. Do not infer production readiness from repository config or local D1 acceptance. Full status and gates are documented in the SYMBIOTYC-CLOUD-WIKI section 10.19. No production migration, deployment, Cron update, dispatch, provisioning, or scaling was performed.
+**Production is not activated:** live GROUP Cron schedules currently return an empty list. Production D1 contains only migrations 0001–0003; migrations 0004–0007 and the AMPHETAMIN activation tables are absent. The last visible deployment predates the merged scheduler implementation. Do not infer production readiness from repository config or local D1 acceptance. Full status and gates are documented in the private Cloud Wiki section 10.19. No production migration, deployment, Cron update, dispatch, provisioning, or scaling was performed.
 
 
 ## AMPHETAMIN exact-main CI and recovery gate — 2026-11-29
@@ -188,7 +188,7 @@ Production remains **HOLD**. The D1 Time Travel bookmark is readable, but no res
 
 ## Migration numbering and live D1 correction — 2026-11-29
 
-Migration 0004 is Worker Registry, 0005 heartbeat fencing, 0006 Provisioner requests, and 0007 AMPHETAMIN activation state/events. A fresh read-only production D1 inventory confirms only migrations 0001–0003 are applied; no `worker_*` or `amphetamin_*` tables/triggers are present. Exact-main CI run `46279957822` passes the disposable **local** D1 migration acceptance script (seven migrations, twelve triggers, two AMPHETAMIN tables, zero FK violations). It does not constitute a remote disposable D1 rehearsal or a production migration. Backup/restore is not verified; production remains HOLD. See SYMBIOTYC-CLOUD-WIKI section 10.21.
+Migration 0004 is Worker Registry, 0005 heartbeat fencing, 0006 Provisioner requests, and 0007 AMPHETAMIN activation state/events. A fresh read-only production D1 inventory confirms only migrations 0001–0003 are applied; no `worker_*` or `amphetamin_*` tables/triggers are present. Exact-main CI run `46279957822` passes the disposable **local** D1 migration acceptance script (seven migrations, twelve triggers, two AMPHETAMIN tables, zero FK violations). It does not constitute a remote disposable D1 rehearsal or a production migration. Backup/restore is not verified; production remains HOLD. See private Cloud Wiki section 10.21.
 
 
 ## AMPHETAMIN disposable remote D1 acceptance — 2026-11-29
@@ -218,3 +218,20 @@ Read-only documentation review confirms Supabase Storage supports S3-compatible 
 ## Backup Transfer Runner — next design milestone (2026-11-29)
 
 The Wiki §10.26 now defines the isolated Backup Transfer Runner contract: one explicitly approved export; in-memory signed-URL handling; direct bounded streaming; byte count + independent SHA-256 read-back; post-verification manifest; deletion-resistant independent retention; restore only into disposable D1; and comparison of schema, migration ledger, triggers, row invariants, and FK consistency. The runner must have no production deployment, D1-write, Cron/Binding/route, dispatch, or provisioning permissions. No runner, storage bucket, credential, or export job was created. Production was not touched. Backup, SHA-256, and restore remain NOT VERIFIED; Production HOLD.
+
+## SYMBIOTYC Cloud — Documentation & Integration
+
+### Canonical Documentation
+- [Public API Wiki](https://github.com/SYMBIOTYC/CLOUD)
+- [Public Site](https://symbiotyc.github.io/CLOUD/) — target URL; live publication not verified — target URL; live publication not verified
+
+### Component Documentation
+- Sector: Compute Infrastructure / Compute Control Plane
+- [Sector Wiki] (private Cloud Wiki; access-controlled)
+- [Component Wiki] (private Cloud Wiki; access-controlled)
+
+### Ownership
+- Platform architecture: private Cloud Wiki
+- Public API contracts and catalogs: SYMBIOTYC/CLOUD
+- Component implementation: this repository
+- Cross-project inventory and relationships: SYMBIOTYC/Ecosystem-Registry
