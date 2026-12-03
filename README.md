@@ -226,6 +226,7 @@ The Wiki §10.26 now defines the isolated Backup Transfer Runner contract: one e
 - [Public Site](https://symbiotyc.github.io/CLOUD/) — target URL; live publication not verified — target URL; live publication not verified
 
 ### Component Documentation
+- [Public Component Catalog — Compute Control Plane sector](https://github.com/SYMBIOTYC/CLOUD/blob/main/docs/component-catalog.md) — verified catalog entry for this repository
 - Sector: Compute Infrastructure / Compute Control Plane
 - [Sector Wiki] (private Cloud Wiki; access-controlled)
 - [Component Wiki] (private Cloud Wiki; access-controlled)
