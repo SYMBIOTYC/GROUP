@@ -75,3 +75,6 @@ The VM exposes no public unauthenticated job endpoint and no public RDP. Use a p
 
 - [SA-Wiki full workflow and exporter contract](https://github.com/SpineAnimator/SA-wiki/blob/main/docs/111-persistent-windows-photoshop-worker-and-cloud-windows-instances-2026-12-26.md)
 - [Symbiotyc Cloud implementation/product record](https://github.com/SYMBIOTYC/SYMBIOTYC-CLOUD/blob/main/docs/windows-instance-and-sa-photoshop-worker.md)
+
+- Run [#51996743106](https://github.com/SYMBIOTYC/Windows-PC/actions/runs/51996743106) successfully captured the unmodified ISO display: the screenshot shows a Windows desktop wallpaper with a loading cursor, while OCR is empty. The patched ISO still fails with `CDBOOT: Couldn’t find BOOTMGR`. This isolates the regression to the ISO rebuild/injection path; it does not prove a usable WinPE shell, startnet execution or Photoshop process. Artifact: [boot proof #51996743106](https://github.com/SYMBIOTYC/Windows-PC/actions/runs/51996743106/artifacts/17930889347).
+- Next fix should preserve the original bootable ISO filesystem/boot metadata rather than rebuilding it with genisoimage. The persistent Windows Instance and Photoshop worker remain unprovisioned.
