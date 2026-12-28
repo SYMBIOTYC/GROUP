@@ -126,11 +126,25 @@ export async function handleCloudPcSessionLeaseRequest(request, env, action, cor
   const leases = createD1SessionLeaseService({ db: env.DB });
   try {
     if (action === "validate") {
+      const workerAssertion = request.headers.get("x-worker-authorization");
+      let verifiedWorker = null;
+      if (workerAssertion) {
+        verifiedWorker = await verifyWorker(request, env);
+        if (verifiedWorker.workerId !== body.worker_id) {
+          return response(403, { error: "SESSION_LEASE_WORKER_MISMATCH", correlation_id: correlationId });
+        }
+      }
       const row = await leases.validate({
         sessionId: body.session_id,
         workerId: body.worker_id,
         leaseEpoch: body.lease_epoch
       });
+      if (row && verifiedWorker &&
+          (row.tenant_id !== verifiedWorker.tenantId ||
+           row.project_id !== verifiedWorker.projectId ||
+           row.worker_registration_epoch !== verifiedWorker.registrationEpoch)) {
+        return response(409, { valid: false, lease: null, error: "SESSION_LEASE_STALE", correlation_id: correlationId });
+      }
       return response(200, { valid: Boolean(row), lease: row || null, correlation_id: correlationId });
     }
 
