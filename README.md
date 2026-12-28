@@ -243,3 +243,10 @@ The Wiki §10.26 now defines the isolated Backup Transfer Runner contract: one e
 The platform-level Session Continuity contract is documented in [SYMBIOTYC Cloud](https://github.com/SYMBIOTYC/SYMBIOTYC-CLOUD/blob/main/docs/session-continuity-platform-capability.md). GROUP remains the sole authority for worker identity, tenant/project admission, capability policy, heartbeat, lease fencing, lifecycle and append-only audit. CLOUD-PC must not dispatch directly to a worker or bypass GROUP authorization.
 
 **Current state:** documentation/architecture only. Session-specific enrollment routes, production D1 migrations, authenticated gateway principal, scheduler dispatch and worker cutover are not enabled. Existing production schema, authentication and independent backup/restore gates must be cleared before integration. No production resource is changed by this documentation reference.
+
+
+## CLOUD-PC session lease fencing prototype (2026-12-28)
+
+Branch `p3/session-lease-fencing` adds migration `0008_worker_session_leases.sql`, the D1 lease service, and internal acquire/renew/release/validate routes for the Cloud-PC Gateway. Every lease is bound to the current Worker JWT identity and D1 Worker row; lease epochs increase after expiry/release; stale epochs are rejected; lease events are append-only. See [CLOUD-PC Session Lease Fencing Contract](docs/cloud-pc-session-lease-contract.md).
+
+**Not deployed:** this migration depends on Worker Registry migrations 0004/0005. The production D1 inventory currently records only 0001–0003, and the 0004–0006 rollout remains HOLD pending independent Provisioner trust, credential lifecycle and migration/backup gates. No production D1 schema, Worker route, secret or dispatch setting was changed. The disposable local migration acceptance script now expects eight migrations and checks the seven new lease-fencing triggers. The Worker JWT lifetime is short; long-running agents also require a production credential refresh/rotation path before persistent lease renewal can be accepted.

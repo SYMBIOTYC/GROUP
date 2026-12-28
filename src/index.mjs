@@ -1,3 +1,4 @@
+import { handleCloudPcSessionLeaseRequest } from "./cloud-pc-session-lease-routes.mjs";
 import { canonicalJson, sha256Hex, validateJobIntent } from "./job-intent.mjs";
 import { createApproval, consumeApproval } from "./approvals.mjs";
 import { applyActivationEvent, getActivationState } from "./amphetamin-state.mjs";
@@ -443,6 +444,11 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const correlation = correlationId(request);
+    const cloudPcLeaseMatch = url.pathname.match(/^\/internal\/cloud-pc\/leases\/(acquire|renew|release|validate)$/);
+    if (cloudPcLeaseMatch) {
+      return handleCloudPcSessionLeaseRequest(request, env, cloudPcLeaseMatch[1], correlation);
+    }
+
     if (request.method === "GET" && url.pathname === "/health") {
       return jsonResponse(200, {
         status: "ok",
