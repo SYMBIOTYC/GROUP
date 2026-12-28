@@ -13,13 +13,13 @@ npx --yes wrangler@4 d1 migrations list "$DATABASE" \
   --local --persist-to "$PERSIST" --config "$CONFIG"
 
 SQL="
-SELECT CASE WHEN COUNT(*) = 7
+SELECT CASE WHEN COUNT(*) = 8
   THEN 'MIGRATION_LEDGER_OK'
   ELSE 'MIGRATION_LEDGER_FAIL'
 END AS result
 FROM d1_migrations;
 
-SELECT CASE WHEN COUNT(*) = 12
+SELECT CASE WHEN COUNT(*) = 19
   THEN 'SECURITY_TRIGGERS_OK'
   ELSE 'SECURITY_TRIGGERS_FAIL'
 END AS result
@@ -37,7 +37,14 @@ WHERE type = 'trigger'
     'worker_provisioning_requests_initial_pending',
     'amphetamin_activation_events_identity_immutable',
     'amphetamin_activation_events_apply_once',
-    'amphetamin_activation_events_no_delete'
+    'amphetamin_activation_events_no_delete',
+    'worker_session_lease_insert_guard',
+    'worker_session_lease_update_guard',
+    'worker_session_lease_audit_insert',
+    'worker_session_lease_audit_update',
+    'worker_session_lease_events_no_update',
+    'worker_session_lease_events_no_delete',
+    'worker_session_leases_no_delete'
   );
 
 SELECT CASE WHEN COUNT(*) = 2
@@ -72,4 +79,4 @@ if grep -qE 'MIGRATION_LEDGER_FAIL|SECURITY_TRIGGERS_FAIL|AMPHETAMIN_TABLES_FAIL
   exit 1
 fi
 
-echo "Disposable local D1 migration acceptance passed for migrations 0001–0007."
+echo "Disposable local D1 migration acceptance passed for migrations 0001–0008."
