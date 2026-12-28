@@ -236,3 +236,10 @@ The Wiki §10.26 now defines the isolated Backup Transfer Runner contract: one e
 - Public API contracts and catalogs: SYMBIOTYC/CLOUD
 - Component implementation: this repository
 - Cross-project inventory and relationships: SYMBIOTYC/Ecosystem-Registry
+
+
+## Session Continuity integration boundary
+
+The platform-level Session Continuity contract is documented in [SYMBIOTYC Cloud](https://github.com/SYMBIOTYC/SYMBIOTYC-CLOUD/blob/main/docs/session-continuity-platform-capability.md). GROUP remains the sole authority for worker identity, tenant/project admission, capability policy, heartbeat, lease fencing, lifecycle and append-only audit. CLOUD-PC must not dispatch directly to a worker or bypass GROUP authorization.
+
+**Current state:** documentation/architecture only. Session-specific enrollment routes, production D1 migrations, authenticated gateway principal, scheduler dispatch and worker cutover are not enabled. Existing production schema, authentication and independent backup/restore gates must be cleared before integration. No production resource is changed by this documentation reference.
